@@ -27,16 +27,16 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: m165437 #new entry
-      url-base: https://github.com/M165437 #new entry
+    - name: dee-tree #new entry
+      url-base: https://github.com/dee-tree #new entry
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
-    - name: nice-view-gem #new entry
-      remote: m165437 #new entry
-      revision: main #new entry
+    - name: nice-view-gem # new entry
+      remote: dee-tree # new entry
+      revision: main # new entry
   self:
     path: config
 ```
@@ -46,11 +46,14 @@ Now, simply swap out the default nice_view shield on the board for nice_view_gem
 ```yml
 ---
 include:
-  - board: nice_nano_v2
-    shield: kyria_left nice_view_adapter nice_view_gem #updated entry
-  - board: nice_nano_v2
-    shield: kyria_right nice_view_adapter nice_view_gem #updated entry
+  - board: nice_nano # for latest ZMK, it's nice_nano@2.0.0 by default
+    shield: <your_board_shield> nice_view_adapter nice_view_gem # updated entry
+  - board: nice_nano
+    shield: <your_board_shield> nice_view_adapter nice_view_gem # updated entry
 ```
+
+**NOTE:** `nice_view_adapter` should not be specified if you override nice_view PINs
+with `nice_view_spi`.
 
 Finally, make sure to enable the custom status screen in your ZMK configuration:
 
@@ -59,17 +62,19 @@ CONFIG_ZMK_DISPLAY=y
 CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y
 ```
 
+**?** I'm not sure if zmk module can be built independently without integrating into board project for testing purposes but it'd be helpful.
+
 ## Configuration
 
 Modify the behavior of this shield by adjusting these options in your personal configuration files. For a more detailed explanation, refer to [Configuration in the ZMK documentation](https://zmk.dev/docs/config).
 
-| Option                                     | Type | Description                                                                                                                                                                                                                                                       | Default |
-| ------------------------------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE`     | bool | This shield uses a fixed range for the chart and gauge deflection. If you set this option to `n`, it switches to a dynamic range, like the default nice!view shield, which adjusts based on the last 10 WPM values provided by ZMK.                               | y       |
-| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE_MAX` | int  | Adjusts the maximum value of the fixed range to better align with your current goal.                                                                                                                                                                              | 100     |
-| `CONFIG_NICE_VIEW_GEM_ANIMATION`           | bool | If you find the animation distracting (or want to save battery), you can turn it off by setting this option to `n`. When disabled, a random animation frame is selected each time you restart your keyboard.                                                      | y       |
-| `CONFIG_NICE_VIEW_GEM_ANIMATION_FRAME`     | int  | When the animation is disabled, you can set this to a specific frame index (1–16) to display instead of a random one.                                                                                                                                             | 0       |
-| `CONFIG_NICE_VIEW_GEM_ANIMATION_MS`        | int  | Controls the animation speed. Higher values increase the delay between frames (for example, `96000` shows a new frame every couple of seconds). The animation has 16 frames; the default value of 960 milliseconds plays it at 60 fps.                            | 960     |
+| Option                                     | Type | Description                                                                                                                                                                                                                            | Default |
+| ------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE`     | bool | This shield uses a fixed range for the chart and gauge deflection. If you set this option to `n`, it switches to a dynamic range, like the default nice!view shield, which adjusts based on the last 10 WPM values provided by ZMK.    | y       |
+| `CONFIG_NICE_VIEW_GEM_WPM_FIXED_RANGE_MAX` | int  | Adjusts the maximum value of the fixed range to better align with your current goal.                                                                                                                                                   | 100     |
+| `CONFIG_NICE_VIEW_GEM_ANIMATION`           | bool | If you find the animation distracting (or want to save battery), you can turn it off by setting this option to `n`. When disabled, a random animation frame is selected each time you restart your keyboard.                           | y       |
+| `CONFIG_NICE_VIEW_GEM_ANIMATION_FRAME`     | int  | When the animation is disabled, you can set this to a specific frame index (1–16) to display instead of a random one.                                                                                                                  | 0       |
+| `CONFIG_NICE_VIEW_GEM_ANIMATION_MS`        | int  | Controls the animation speed. Higher values increase the delay between frames (for example, `96000` shows a new frame every couple of seconds). The animation has 16 frames; the default value of 960 milliseconds plays it at 60 fps. | 960     |
 
 ## Credits
 

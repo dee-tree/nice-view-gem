@@ -49,6 +49,7 @@ static void draw_middle(lv_obj_t *widget, const struct status_state *state) {
 
     // Draw widgets
     draw_wpm_status(canvas, state);
+    draw_profile_status(canvas, state);
 
     // Rotate for horizontal display
     rotate_canvas(canvas);
@@ -59,7 +60,7 @@ static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
     fill_background(canvas);
 
     // Draw widgets
-    draw_profile_status(canvas, state);
+    // draw_profile_status(canvas, state);
     draw_layer_status(canvas, state);
 
     // Rotate for horizontal display
@@ -103,6 +104,41 @@ ZMK_SUBSCRIPTION(widget_battery_status, zmk_battery_state_changed);
 #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
 ZMK_SUBSCRIPTION(widget_battery_status, zmk_usb_conn_state_changed);
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
+
+/**
+ * Peripheral battery
+ */
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
+static void set_battery_peripheral_status(struct zmk_widget_screen *widget,
+                                          struct battery_peripheral_status_state state) {
+    widget->state.battery_peripheral = state.level;
+    draw_top(widget->obj, &widget->state);
+}
+
+static void battery_peripheral_status_update_cb(struct battery_peripheral_status_state state) {
+    struct zmk_widget_screen *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+        set_battery_peripheral_status(widget, state);
+    }
+}
+
+static struct battery_peripheral_status_state
+battery_peripheral_status_get_state(const zmk_event_t *eh) {
+    const struct zmk_peripheral_battery_state_changed *ev =
+        as_zmk_peripheral_battery_state_changed(eh);
+
+    return (struct battery_peripheral_status_state){
+        .level = (ev != NULL) ? ev->state_of_charge : 0,
+    };
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_battery_peripheral_status,
+                            struct battery_peripheral_status_state,
+                            battery_peripheral_status_update_cb,
+                            battery_peripheral_status_get_state);
+
+ZMK_SUBSCRIPTION(widget_battery_peripheral_status, zmk_peripheral_battery_state_changed);
+#endif // IS_ENABLED(CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING)
 
 /**
  * Layer status
@@ -220,6 +256,7 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
 
     sys_slist_append(&widgets, &widget->node);
     widget_battery_status_init();
+    widget_battery_peripheral_status_init();
     widget_layer_status_init();
     widget_output_status_init();
     widget_wpm_status_init();

@@ -159,10 +159,12 @@ const lv_img_dsc_t gauge = {
     .data = gauge_map,
 };
 
-#ifndef LV_ATTRIBUTE_IMG_GRID
-#define LV_ATTRIBUTE_IMG_GRID
-#endif
+// For grid: uncomment following lines
+// #ifndef LV_ATTRIBUTE_IMG_GRID
+// #define LV_ATTRIBUTE_IMG_GRID
+// #endif // LV_ATTRIBUTE_IMG_GRID
 
+#ifdef LV_ATTRIBUTE_IMG_GRID
 const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_GRID uint8_t grid_map[] = {
 #if CONFIG_NICE_VIEW_WIDGET_INVERTED
     0x00, 0x00, 0x00, 0xff, /*Color of index 0*/
@@ -200,6 +202,7 @@ const lv_img_dsc_t grid = {
     .data_size = 305,
     .data = grid_map,
 };
+#endif // LV_ATTRIBUTE_IMG_GRID
 
 #ifndef LV_ATTRIBUTE_IMG_PROFILES
 #define LV_ATTRIBUTE_IMG_PROFILES

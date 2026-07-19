@@ -4,7 +4,10 @@
 #include "../assets/custom_fonts.h"
 
 LV_IMG_DECLARE(gauge);
+
+#ifdef LV_ATTRIBUTE_IMG_GRID
 LV_IMG_DECLARE(grid);
+#endif // LV_ATTRIBUTE_IMG_GRID
 
 static void draw_gauge(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_image_dsc_t img_dsc;
@@ -52,12 +55,14 @@ static void draw_needle(lv_obj_t *canvas, const struct status_state *state) {
     canvas_draw_line(canvas, points, 2, &line_dsc);
 }
 
+#ifdef LV_ATTRIBUTE_IMG_GRID
 static void draw_grid(lv_obj_t *canvas) {
     lv_draw_image_dsc_t img_dsc;
     lv_draw_image_dsc_init(&img_dsc);
 
     canvas_draw_img(canvas, 0, 65 + BUFFER_OFFSET_MIDDLE, &grid, &img_dsc);
 }
+#endif // LV_ATTRIBUTE_IMG_GRID
 
 static void draw_graph(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_line_dsc_t line_dsc;
@@ -111,7 +116,7 @@ static void draw_graph(lv_obj_t *canvas, const struct status_state *state) {
 static void draw_label(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_label_dsc_t label_left_dsc;
     init_label_dsc(&label_left_dsc, LVGL_FOREGROUND, &pixel_operator_mono, LV_TEXT_ALIGN_LEFT);
-    canvas_draw_text(canvas, 0, 101 + BUFFER_OFFSET_MIDDLE, 25, &label_left_dsc, "WPM");
+    canvas_draw_text(canvas, 0, 65 + BUFFER_OFFSET_MIDDLE, 25, &label_left_dsc, "WPM");
 
     lv_draw_label_dsc_t label_dsc_wpm;
     init_label_dsc(&label_dsc_wpm, LVGL_FOREGROUND, &pixel_operator_mono, LV_TEXT_ALIGN_RIGHT);
@@ -119,13 +124,15 @@ static void draw_label(lv_obj_t *canvas, const struct status_state *state) {
     char wpm_text[6] = {};
 
     snprintf(wpm_text, sizeof(wpm_text), "%d", state->wpm[9]);
-    canvas_draw_text(canvas, 26, 101 + BUFFER_OFFSET_MIDDLE, 42, &label_dsc_wpm, wpm_text);
+    canvas_draw_text(canvas, 26, 65 + BUFFER_OFFSET_MIDDLE, 36, &label_dsc_wpm, wpm_text);
 }
 
 void draw_wpm_status(lv_obj_t *canvas, const struct status_state *state) {
     draw_gauge(canvas, state);
     draw_needle(canvas, state);
+#ifdef LV_ATTRIBUTE_IMG_GRID
     draw_grid(canvas);
-    draw_graph(canvas, state);
+#endif // LV_ATTRIBUTE_IMG_GRID
+    // draw_graph(canvas, state);
     draw_label(canvas, state);
 }
