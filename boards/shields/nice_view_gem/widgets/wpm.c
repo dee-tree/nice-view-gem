@@ -4,7 +4,10 @@
 #include "../assets/custom_fonts.h"
 
 LV_IMG_DECLARE(gauge);
+
+#ifdef LV_ATTRIBUTE_IMG_GRID
 LV_IMG_DECLARE(grid);
+#endif // LV_ATTRIBUTE_IMG_GRID
 
 static void draw_gauge(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_img_dsc_t img_dsc;
@@ -52,12 +55,14 @@ static void draw_needle(lv_obj_t *canvas, const struct status_state *state) {
     lv_canvas_draw_line(canvas, points, 2, &line_dsc);
 }
 
+#ifdef LV_ATTRIBUTE_IMG_GRID
 static void draw_grid(lv_obj_t *canvas) {
     lv_draw_img_dsc_t img_dsc;
     lv_draw_img_dsc_init(&img_dsc);
 
     lv_canvas_draw_img(canvas, 0, 65 + BUFFER_OFFSET_MIDDLE, &grid, &img_dsc);
 }
+#endif // LV_ATTRIBUTE_IMG_GRID
 
 static void draw_graph(lv_obj_t *canvas, const struct status_state *state) {
     lv_draw_line_dsc_t line_dsc;
@@ -125,7 +130,9 @@ static void draw_label(lv_obj_t *canvas, const struct status_state *state) {
 void draw_wpm_status(lv_obj_t *canvas, const struct status_state *state) {
     draw_gauge(canvas, state);
     draw_needle(canvas, state);
+#ifdef LV_ATTRIBUTE_IMG_GRID
     draw_grid(canvas);
-    draw_graph(canvas, state);
+#endif // LV_ATTRIBUTE_IMG_GRID
+    // draw_graph(canvas, state);
     draw_label(canvas, state);
 }
