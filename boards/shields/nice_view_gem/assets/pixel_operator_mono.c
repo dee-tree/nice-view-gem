@@ -310,7 +310,35 @@ static LV_ATTRIBUTE_LARGE_CONST const uint8_t glyph_bitmap[] = {
     0xc2, 0x22, 0x12, 0x22, 0xc0,
 
     /* U+007E "~" */
-    0x66, 0x60};
+    0x66, 0x60,
+
+    /* U+F240 "" */
+    0xff, 0xff, 0xef, 0xff, 0xfe, 0xc0, 0x0, 0x7d, 0xff, 0xf7, 0xdf, 0xff, 0x3d, 0xff, 0xf3, 0xdf,
+    0xff, 0x7c, 0x0, 0x7, 0xff, 0xff, 0xef, 0xff, 0xfe,
+
+    /* U+F241 "" */
+    0xff, 0xff, 0xef, 0xff, 0xfe, 0xc0, 0x0, 0x7d, 0xff, 0x87, 0xdf, 0xf8, 0x3d, 0xff, 0x83, 0xdf,
+    0xf8, 0x7c, 0x0, 0x7, 0xff, 0xff, 0xef, 0xff, 0xfe,
+
+    /* U+F242 "" */
+    0xff, 0xff, 0xef, 0xff, 0xfe, 0xc0, 0x0, 0x7d, 0xfc, 0x7, 0xdf, 0xc0, 0x3d, 0xfc, 0x3, 0xdf,
+    0xc0, 0x7c, 0x0, 0x7, 0xff, 0xff, 0xef, 0xff, 0xfe,
+
+    /* U+F243 "" */
+    0xff, 0xff, 0xef, 0xff, 0xfe, 0xc0, 0x0, 0x7d, 0xe0, 0x7, 0xde, 0x0, 0x3d, 0xe0, 0x3, 0xde, 0x0,
+    0x7c, 0x0, 0x7, 0xff, 0xff, 0xef, 0xff, 0xfe,
+
+    /* U+F244 "" */
+    0xff, 0xff, 0xef, 0xff, 0xfe, 0xc0, 0x0, 0x7c, 0x0, 0x7, 0xc0, 0x0, 0x3c, 0x0, 0x3, 0xc0, 0x0,
+    0x7c, 0x0, 0x7, 0xff, 0xff, 0xef, 0xff, 0xfe,
+
+    /* U+F11C "" */
+    0xff, 0xff, 0xff, 0xff, 0xfc, 0x92, 0x4f, 0x24, 0x93, 0xff, 0xff, 0xfd, 0xb6, 0xff, 0x6d, 0xbf,
+    0xff, 0xff, 0xc8, 0x4, 0xf2, 0x1, 0x3f, 0xff, 0xff, 0xff, 0xff,
+
+    /* U+F0E7 "" */
+    0x7e, 0x1f, 0x87, 0xc1, 0xf0, 0xfc, 0x3f, 0xff, 0xff, 0xfe, 0xff, 0x83, 0xc0, 0xe0, 0x38, 0xc,
+    0x7, 0x1, 0x80, 0x40};
 
 /*---------------------
  *  GLYPH DESCRIPTION
@@ -417,7 +445,19 @@ static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {
     {.bitmap_index = 465, .adv_w = 128, .box_w = 4, .box_h = 9, .ofs_x = 2, .ofs_y = 0},
     {.bitmap_index = 470, .adv_w = 128, .box_w = 1, .box_h = 9, .ofs_x = 3, .ofs_y = 0},
     {.bitmap_index = 472, .adv_w = 128, .box_w = 4, .box_h = 9, .ofs_x = 1, .ofs_y = 0},
-    {.bitmap_index = 477, .adv_w = 128, .box_w = 6, .box_h = 2, .ofs_x = 1, .ofs_y = 7}};
+    {.bitmap_index = 477, .adv_w = 128, .box_w = 6, .box_h = 2, .ofs_x = 1, .ofs_y = 7},
+
+    // battery glyphs
+    {.bitmap_index = 479, .adv_w = 320, .box_w = 20, .box_h = 10, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 504, .adv_w = 320, .box_w = 20, .box_h = 10, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 529, .adv_w = 320, .box_w = 20, .box_h = 10, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 554, .adv_w = 320, .box_w = 20, .box_h = 10, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 579, .adv_w = 320, .box_w = 20, .box_h = 10, .ofs_x = 0, .ofs_y = 1},
+
+    // keyboard glyph
+    {.bitmap_index = 604, .adv_w = 288, .box_w = 18, .box_h = 12, .ofs_x = 0, .ofs_y = 0},
+    // bolt glyph
+    {.bitmap_index = 631, .adv_w = 160, .box_w = 10, .box_h = 16, .ofs_x = 0, .ofs_y = -2}};
 
 /*---------------------
  *  CHARACTER MAPPING
@@ -426,6 +466,27 @@ static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {
 /*Collect the unicode lists and glyph_id offsets*/
 static const lv_font_fmt_txt_cmap_t cmaps[] = {{.range_start = 32,
                                                 .range_length = 95,
+                                                .glyph_id_start = 1,
+                                                .unicode_list = NULL,
+                                                .glyph_id_ofs_list = NULL,
+                                                .list_length = 0,
+                                                .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY},
+                                               {.range_start = 62016, // Battery glyphs
+                                                .range_length = 5,
+                                                .glyph_id_start = 96,
+                                                .unicode_list = NULL,
+                                                .glyph_id_ofs_list = NULL,
+                                                .list_length = 0,
+                                                .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY},
+                                               {.range_start = 61724,
+                                                .range_length = 1,
+                                                .glyph_id_start = 1,
+                                                .unicode_list = NULL,
+                                                .glyph_id_ofs_list = NULL,
+                                                .list_length = 0,
+                                                .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY},
+                                               {.range_start = 61671,
+                                                .range_length = 1,
                                                 .glyph_id_start = 1,
                                                 .unicode_list = NULL,
                                                 .glyph_id_ofs_list = NULL,
@@ -451,7 +512,7 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
     .cmaps = cmaps,
     .kern_dsc = NULL,
     .kern_scale = 0,
-    .cmap_num = 1,
+    .cmap_num = 4, // ascii + battery glyphs + keyboard glyph + bolt glyph
     .bpp = 1,
     .kern_classes = 0,
     .bitmap_format = 0,

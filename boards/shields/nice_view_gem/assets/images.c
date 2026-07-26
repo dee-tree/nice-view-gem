@@ -136,6 +136,7 @@ const lv_img_dsc_t usb = {
 #define LV_ATTRIBUTE_IMG_GAUGE
 #endif
 
+#if CONFIG_NICE_VIEW_WIDGET_WPM
 const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST LV_ATTRIBUTE_IMG_GAUGE uint8_t gauge_map[] = {
 #if CONFIG_NICE_VIEW_WIDGET_INVERTED
     0x00, 0x00, 0x00, 0xff, /*Color of index 0*/
@@ -158,6 +159,7 @@ const lv_img_dsc_t gauge = {
     .data_size = 58,
     .data = gauge_map,
 };
+#endif // CONFIG_NICE_VIEW_WIDGET_WPM
 
 // For grid: uncomment following lines
 // #ifndef LV_ATTRIBUTE_IMG_GRID

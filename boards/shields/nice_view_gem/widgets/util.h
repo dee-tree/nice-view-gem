@@ -7,7 +7,7 @@
 #define SCREEN_HEIGHT 160
 
 #define BUFFER_SIZE 68
-#define BUFFER_OFFSET_MIDDLE -44
+#define BUFFER_OFFSET_MIDDLE -34
 #define BUFFER_OFFSET_BOTTOM -112
 
 #define CANVAS_SIZE 68
@@ -20,6 +20,9 @@
     IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_INVERTED) ? lv_color_black() : lv_color_white()
 #define LVGL_FOREGROUND                                                                            \
     IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_INVERTED) ? lv_color_white() : lv_color_black()
+
+#define LV_SYMBOL_KEYBOARD "\xEF\x84\x9C"
+#define LV_SYMBOL_BOLT "\xEF\x83\xA7"
 
 struct status_state {
     uint8_t battery;
@@ -34,7 +37,9 @@ struct status_state {
     bool active_profile_bonded;
     uint8_t layer_index;
     const char *layer_label;
+#if IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
     uint8_t wpm[10];
+#endif // IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 #else
     bool connected;
 #endif

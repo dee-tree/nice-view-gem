@@ -23,7 +23,9 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include "output.h"
 #include "profile.h"
 #include "screen.h"
+#if IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 #include "wpm.h"
+#endif // IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
@@ -37,7 +39,6 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
 
     // Draw widgets
     draw_output_status(canvas, state);
-    draw_battery_status(canvas, state);
 
     // Rotate for horizontal display
     rotate_canvas(canvas);
@@ -47,8 +48,12 @@ static void draw_middle(lv_obj_t *widget, const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 1);
     fill_background(canvas);
 
+    draw_battery_status(canvas, state);
+
     // Draw widgets
+#if IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
     draw_wpm_status(canvas, state);
+#endif // IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
     draw_profile_status(canvas, state);
 
     // Rotate for horizontal display
@@ -60,7 +65,6 @@ static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
     fill_background(canvas);
 
     // Draw widgets
-    // draw_profile_status(canvas, state);
     draw_layer_status(canvas, state);
 
     // Rotate for horizontal display
@@ -78,7 +82,7 @@ static void set_battery_status(struct zmk_widget_screen *widget,
 #endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
     widget->state.battery = state.level;
 
-    draw_top(widget->obj, &widget->state);
+    draw_middle(widget->obj, &widget->state);
 }
 
 static void battery_status_update_cb(struct battery_status_state state) {
@@ -112,7 +116,7 @@ ZMK_SUBSCRIPTION(widget_battery_status, zmk_usb_conn_state_changed);
 static void set_battery_peripheral_status(struct zmk_widget_screen *widget,
                                           struct battery_peripheral_status_state state) {
     widget->state.battery_peripheral = state.level;
-    draw_top(widget->obj, &widget->state);
+    draw_middle(widget->obj, &widget->state);
 }
 
 static void battery_peripheral_status_update_cb(struct battery_peripheral_status_state state) {
@@ -178,7 +182,7 @@ static void set_output_status(struct zmk_widget_screen *widget,
     widget->state.active_profile_bonded = state->active_profile_bonded;
 
     draw_top(widget->obj, &widget->state);
-    draw_bottom(widget->obj, &widget->state);
+    draw_middle(widget->obj, &widget->state);
 }
 
 static void output_status_update_cb(struct output_status_state state) {
@@ -209,7 +213,7 @@ ZMK_SUBSCRIPTION(widget_output_status, zmk_ble_active_profile_changed);
 /**
  * WPM status
  **/
-
+#if IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 static void set_wpm_status(struct zmk_widget_screen *widget, struct wpm_status_state state) {
     for (int i = 0; i < 9; i++) {
         widget->state.wpm[i] = widget->state.wpm[i + 1];
@@ -231,6 +235,7 @@ struct wpm_status_state wpm_status_get_state(const zmk_event_t *eh) {
 ZMK_DISPLAY_WIDGET_LISTENER(widget_wpm_status, struct wpm_status_state, wpm_status_update_cb,
                             wpm_status_get_state)
 ZMK_SUBSCRIPTION(widget_wpm_status, zmk_wpm_state_changed);
+#endif // IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 
 /**
  * Initialization
@@ -259,7 +264,9 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
     widget_battery_peripheral_status_init();
     widget_layer_status_init();
     widget_output_status_init();
+#if IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
     widget_wpm_status_init();
+#endif // IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_WPM)
 
     return 0;
 }
